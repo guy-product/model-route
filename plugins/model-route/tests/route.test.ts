@@ -47,6 +47,7 @@ test('build or buy is a decision; a task that opens with a coding verb is a buil
     ['review the build or buy memo', 'review'],
     ['summarize the build vs buy thread', 'recap'],
     ['fix the build or buy calculator', 'build'],
+    ['build a page that compares build vs buy costs', 'build'],
     ['implement the review queue page', 'build'],
     ['refactor the metrics module', 'build'],
     ['debug the transcript upload', 'build'],

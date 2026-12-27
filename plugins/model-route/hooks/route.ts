@@ -158,7 +158,7 @@ const LEAD_VERBS: Readonly<Record<string, TaskType>> = {
 }
 
 /** "Build or buy" is a call to make, though it opens with a build verb. */
-const BUILD_OR_BUY = /\b(?:build (?:or|vs\.?|versus) buy|buy (?:or|vs\.?|versus) build)\b/
+const BUILD_OR_BUY = /^build (?:or|vs\.?|versus) buy\b/
 
 /** "Write a script that pulls metrics" is code, not research on metrics. */
 const WRITE_CODE = /^write (?:a |an |the |some )?(?:[\w-]+ )?(?:script|code|function|tests?)\b/
@@ -185,15 +185,14 @@ const FLAW_NAMED_FILE = /\b(?:risks? and issues|(?:known )?(?:risks?|gaps?|issue
 
 const hits = (t: TaskType, w: string) => ROUTES[t].keywords.some(k => k.test(w))
 
-/** The task type by keyword, or undefined when no rule matches. In order: the opening verb ("build or buy" is a
- *  decision, not a build), then
- *  review words anywhere, then a lookup question in a short prompt, then the rest of ROUTE_ORDER. */
+/** The task type by keyword, or undefined when no rule matches. In order: the opening verb (one that opens with
+ *  "build or buy" is a decision, not a build), then review words anywhere, then a lookup question in a short prompt, then the rest of ROUTE_ORDER. */
 export function classify(text: string | undefined): TaskType | undefined {
   if (!text) return undefined
   const w = words(text).trim().replace(FLAW_NAMED_FILE, 'doc')
   if (WRITE_CODE.test(w)) return 'build'
   const lead = w.match(/^[a-z][a-z-]*/)?.[0]
-  if (lead === 'build' && BUILD_OR_BUY.test(w)) return 'decision'
+  if (BUILD_OR_BUY.test(w)) return 'decision'
   if (lead !== undefined && Object.prototype.hasOwnProperty.call(LEAD_VERBS, lead)) return LEAD_VERBS[lead]
   if (hits('review', w)) return 'review'
   if (hits('lookup', w) && w.split(/\s+/).length <= LOOKUP_MAX_WORDS && !/,| and | then /.test(w)) {
