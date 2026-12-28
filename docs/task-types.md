@@ -22,3 +22,15 @@ When a prompt has words from more than one type, these win in turn:
 2. **Review words anywhere:** "find the doc and review it for gaps" is a review.
 3. **A lookup question in a short, one-clause prompt** (10 words at most) that names something kept somewhere: "where is the strategy deck" is a lookup, "where is the gap in our strategy" is not. In a "where is" or "find" question, at most two words, with no apostrophe, may stand between "the" (or "a", "my", "our") and the kept thing: "where is the Q3 strategy deck" is a lookup, "where is the Q3 product strategy deck" is not, and goes on to rule 4. A short lookup that also judges is a review: "where is the deck wrong".
 4. **Then this order:** decision, research, recap, draft, build. So "should we cut the beta, given the usage data?" is a decision.
+
+## Examples
+
+A subagent gets the default model for its task type, read from its description and the first sentence of its brief, else from the prompt you typed:
+
+```text
+"where is the strategy deck"                       lookup    haiku
+"summarize the customer call"                      recap     sonnet
+"research the roadmap of a competitor"             research  sonnet
+"find the doc and review it for gaps"              review    opus
+"should we cut the beta, given the usage data?"    decision  opus
+```
