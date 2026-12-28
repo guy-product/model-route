@@ -24,12 +24,14 @@ A subagent gets the default model for its task type, read from its description a
 "should we cut the beta, given the usage data?"    decision  opus
 ```
 
-## Try it (1 minute)
+## Try it
 
-Follow [docs/install.md](docs/install.md), or open Claude Code and say "install model-route from https://github.com/guy-product/model-route using its docs/install.md".
+```bash
+claude plugin install model-route --marketplace guy-product/model-route
+```
 
 ## More
 
-[The task types](docs/task-types.md) · [How it works](docs/how-it-works.md) · [Options](docs/options.md) · [Trust and tests](docs/trust.md) · [Similar tools](docs/similar-tools.md)
+[Install](docs/install.md) · [The task types](docs/task-types.md) · [How it works](docs/how-it-works.md) · [Options](docs/options.md) · [Trust and tests](docs/trust.md) · [Similar tools](docs/similar-tools.md)
 
 MIT license ([LICENSE](LICENSE)).
